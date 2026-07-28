@@ -1,0 +1,114 @@
+@media (max-width: 639.9px) {
+  .player-controls {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .liquid-glass-range-thumb {
+    transform: scale(1.25);
+  }
+}
+
+select:focus,
+input[type='range']:focus {
+  outline: none;
+}
+
+.glass-range-input::-webkit-slider-runnable-track {
+  background: transparent;
+  border-radius: 999px;
+  height: 0.28rem;
+}
+
+.glass-range-input::-moz-range-track {
+  background: transparent;
+  border-radius: 999px;
+  height: 0.28rem;
+}
+
+.glass-range-input::-moz-range-progress {
+  background: transparent;
+  border-radius: 999px;
+  height: 0.28rem;
+}
+
+.glass-range-input::-webkit-slider-thumb {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  height: 0.86rem;
+  margin-top: -0.29rem;
+  width: 0.86rem;
+}
+
+.glass-range-input::-moz-range-thumb {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  height: 0.86rem;
+  width: 0.86rem;
+}
+
+.glass-range-input:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.glass-range-input:focus-visible + .liquid-glass-range-thumb {
+  box-shadow: 0 0 0 3px rgba(98, 207, 216, 0.28);
+}
+
+.discrete-range-fill {
+  background: linear-gradient(90deg, #62cfd8 0%, #86bddf 58%, #ae9bea 100%);
+  box-shadow: 0 0 14px rgba(98, 207, 216, 0.16);
+  transition: width 260ms cubic-bezier(0.34, 1.36, 0.64, 1);
+  width: calc(var(--discrete-progress) + var(--discrete-fill-offset));
+}
+
+.discrete-range-thumb {
+  left: var(--discrete-progress);
+  transition: left 260ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+.discrete-range-input::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 1.25rem;
+}
+
+.discrete-range-input::-webkit-slider-thumb {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.discrete-range-input::-moz-range-track,
+.discrete-range-input::-moz-range-progress {
+  background: transparent;
+  height: 1.25rem;
+}
+
+.discrete-range-input::-moz-range-thumb {
+  background: transparent;
+  border: 0;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.discrete-range-input:focus-visible + span .discrete-range-thumb {
+  box-shadow:
+    0 2px 9px rgba(0, 0, 0, 0.4),
+    0 0 0 3px rgba(98, 207, 216, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discrete-range-fill,
+  .discrete-range-thumb {
+    transition: none;
+  }
+}

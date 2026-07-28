@@ -1,0 +1,218 @@
+@import "./empty-state.css";
+@import "./media-ranges.css";
+
+/* Keep the reset's predictable box model without letting its 1.5 base
+   line-height inflate the compact glass controls designed against `normal`. */
+html {
+  line-height: normal;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+  line-height: normal;
+}
+
+#root {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+button,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Desktop-app cursor policy: controls keep the arrow; only links that leave
+   the app use the web-style pointing hand. */
+button,
+summary,
+input[type="range"],
+[role="button"],
+[role="radio"],
+[role="slider"],
+[role="switch"],
+a {
+  cursor: default;
+}
+
+a[target="_blank"][rel~="noreferrer"] {
+  cursor: pointer;
+}
+
+.ui-switch-track {
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 120ms ease;
+}
+
+.ui-switch-thumb {
+  transform: translate3d(0, -50%, 0) scale(1);
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.ui-switch[data-checked='true'] .ui-switch-track {
+  background: #62cfd8;
+  border-color: #62cfd8;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 0 12px rgba(98, 207, 216, 0.18);
+}
+
+.ui-switch[data-checked='true'] .ui-switch-thumb {
+  transform: translate3d(1rem, -50%, 0) scale(1.18);
+}
+
+.ui-switch:active .ui-switch-track {
+  transform: scale(0.94);
+}
+
+.ui-switch:active .ui-switch-thumb {
+  transition-duration: 100ms;
+}
+
+.drawer-backdrop {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.drawer-popup {
+  transform: translate3d(0, 102%, 0);
+  transition: transform 320ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  will-change: transform;
+}
+
+.drawer-root[data-open='true'] .drawer-backdrop {
+  opacity: 1;
+}
+
+.drawer-root[data-open='true'] .drawer-popup {
+  transform: translate3d(0, 0, 0);
+}
+
+.modal-backdrop,
+.modal-popup {
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.modal-popup {
+  transform: translate3d(0, 0.75rem, 0) scale(0.96);
+}
+
+.modal-root[data-open='true'] .modal-backdrop,
+.modal-root[data-open='true'] .modal-popup {
+  opacity: 1;
+}
+
+.modal-root[data-open='true'] .modal-popup {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.settings-collapsible {
+  interpolate-size: allow-keywords;
+}
+
+.settings-collapsible::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    block-size 280ms cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 180ms ease,
+    content-visibility 280ms allow-discrete;
+}
+
+.settings-collapsible[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  button:active {
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes playlist-equalizer {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.playlist-eq {
+  animation: playlist-equalizer 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.playlist-scroll {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-width: thin;
+}
+
+.playlist-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.playlist-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.matrix-range-layout {
+  display: grid;
+  grid-template-columns: 3.875rem minmax(0, 1fr);
+}
+
+.matrix-range-well,
+.matrix-range-track {
+  left: 3.875rem;
+}
+
+.matrix-range-dot {
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.matrix-range-fill {
+  transition: top 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.matrix-range-thumb {
+  transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.matrix-range-cell:not([data-covered="true"]):hover .matrix-range-dot {
+  background-color: var(--matrix-cell-color);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--matrix-cell-color) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
